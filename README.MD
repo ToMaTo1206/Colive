@@ -67,3 +67,25 @@ Tony Stark
 Email : root@example.com
 Mot de passe : test
 ```
+## Déploiement
+
+### Description
+Le projet est déployé en production sur une machine virtuelle hébergée au sein de l'IUT. Par conséquent l'accès au site
+nécessite d'être connecté au VPN.
+
+**URL d'accès** : http://10.31.33.93/
+
+### Technologies utilisées
+
+- Système d'exploitation : Ubuntu Server 22.04 LTS
+- Serveur Web : Nginx
+- Langage : PHP 8.3
+- BDD : MySQL 8.0
+
+### Configuration Serveur
+
+L'environnement de production a été configuré avec les spécificités suivantes :
+- **Sécurité** : Accès SSH sécurisé.
+- **Variables d'environnement** : Utilisation d'un fichier `.env.local` pour sécuriser les identifiants de base de données.
+- **Permissions** : Gestion des droits d'écriture pour l'utilisateur `www-data` sur les dossiers `var/` et `public/`.
+- **Configuration Nginx/PHP** : Augmentation des limites d'upload (client_max_body_size et upload_max_filesize) à 20 Mo pour permettre l'envoi d'images lourdes.
