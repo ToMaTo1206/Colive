@@ -7,6 +7,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
+
 final class ChatbotController extends AbstractController
 {
     #[Route('/_chatbot/message', name: 'chatbot_message', methods: ['POST'])]
@@ -14,7 +15,10 @@ final class ChatbotController extends AbstractController
     {
         // 1er Version du chatbot
         $data = $request->toArray();
-        $message = strtolower($data['message'] ?? '');
+        $message = $data['message'] ?? '';
+        $message = strip_tags($message); // supprime TOUT HTML
+        $message = strtolower(trim($message));
+
 
         $responses = [
             'bonjour' => 'Bonjour 👋 Comment puis-je vous aider ?',
